@@ -1,44 +1,82 @@
 ---
 const cards = [
   {
-    icon: "⛽",
+    img: "/images/curation/06-parada-abastecimento/a-gas-station-night-wide.jpg",
+    imgAlt: "Posto de abastecimento à noite em estrada",
+    imgPos: "center 35%",
     title: "Paradas inteligentes",
-    desc: "Sugestões de postos, restaurantes e pontos de apoio ao longo da rota.",
+    desc: "Sugestões de postos, restaurantes e pontos de apoio calculados ao longo da sua rota.",
+    icon: `<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 16V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v11M2 16h14M7 8h4M7 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
   },
   {
-    icon: "🌤",
+    img: "/images/curation/07-clima-alerta/a-rainy-forest-road.jpg",
+    imgAlt: "Estrada florestal com chuva",
+    imgPos: "center 50%",
     title: "Clima por trecho",
-    desc: "Previsão e alertas para você revisar o roteiro antes de sair.",
+    desc: "Previsão e alertas de tempo para cada parte da rota, antes de você sair.",
+    icon: `<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M13 12a4 4 0 1 0-7.9-1H4a3 3 0 1 0 0 6h9a3 3 0 0 0 0-6h-.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 2v2M4.5 4.5l1.5 1.5M13.5 4.5L12 6M2 9h2M14 9h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
   },
   {
-    icon: "🏍",
+    img: "/images/curation/03-moto-protagonista/b-bigtrail-flowers.jpg",
+    imgAlt: "Moto big trail em estrada com flores",
+    imgPos: "center 40%",
     title: "Autonomia sob controle",
-    desc: "Planejamento considerando distância entre paradas e dados da sua moto.",
+    desc: "Planejamento considerando distância entre paradas e os dados da sua moto.",
+    icon: `<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M9 5v4l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
   },
   {
-    icon: "📱",
+    img: "/images/curation/02-pov-guidon/a-custom-pov-road.jpg",
+    imgAlt: "Visão do piloto no guidão em estrada",
+    imgPos: "center 55%",
     title: "Uso em campo",
-    desc: "No celular, veja o próximo trecho, navegue com GPS externo e acompanhe o roteiro.",
+    desc: "No celular, veja o próximo trecho, navegue com GPS externo e siga o roteiro.",
+    icon: `<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="5" y="2" width="8" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/></svg>`,
   },
 ];
 ---
 <section class="bg-white py-24 px-6">
   <div class="max-w-6xl mx-auto">
 
-    <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-4">
-      Um roteiro pensado para quem viaja de moto.
-    </h2>
-    <p class="text-lg text-neutral-text mb-14 max-w-2xl">
-      O MotoRoute organiza sua viagem em trechos, sugere paradas, mostra alertas importantes
-      e leva o roteiro para o celular quando chega a hora de pegar a estrada.
-    </p>
+    <div data-reveal>
+      <p class="text-xs font-bold uppercase tracking-widest text-brand-orange mb-4">O que o MotoRoute faz</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-4">
+        Um roteiro pensado para quem viaja de moto.
+      </h2>
+      <p class="text-lg text-neutral-text mb-14 max-w-2xl">
+        O MotoRoute organiza sua viagem em trechos, sugere paradas, mostra alertas importantes
+        e leva o roteiro para o celular quando chega a hora de pegar a estrada.
+      </p>
+    </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      {cards.map((c) => (
-        <div class="bg-neutral-bg rounded-2xl p-6 border border-neutral-border">
-          <div class="text-3xl mb-4">{c.icon}</div>
-          <h3 class="font-bold text-brand-dark mb-2">{c.title}</h3>
-          <p class="text-sm text-neutral-text leading-relaxed">{c.desc}</p>
+      {cards.map((c, i) => (
+        <div
+          class="lift-card group bg-neutral-bg rounded-2xl border border-neutral-border overflow-hidden flex flex-col"
+          data-reveal
+          style={`transition-delay: ${i * 0.08}s`}
+        >
+          <!-- Thumbnail -->
+          <div class="image-zoom relative h-44 flex-shrink-0">
+            <img
+              src={c.img}
+              alt={c.imgAlt}
+              class="w-full h-full object-cover"
+              style={`object-position: ${c.imgPos};`}
+              loading="lazy"
+            />
+            <!-- Overlay suave no fundo da imagem -->
+            <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(20,20,20,0.55) 0%, transparent 60%);"></div>
+          </div>
+
+          <!-- Conteúdo -->
+          <div class="p-5 flex flex-col flex-1">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center mb-3 text-brand-orange flex-shrink-0"
+              style="background: rgba(201,120,38,0.10);"
+              set:html={c.icon}
+            />
+            <h3 class="font-bold text-brand-dark mb-2 text-[15px]">{c.title}</h3>
+            <p class="text-sm text-neutral-text leading-relaxed">{c.desc}</p>
+          </div>
         </div>
       ))}
     </div>

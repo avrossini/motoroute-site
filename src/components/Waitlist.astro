@@ -2,68 +2,110 @@
 const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
 const supabaseKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
 ---
-<section id="waitlist" class="bg-brand-road py-24 px-6">
-  <div class="max-w-lg mx-auto text-center">
+<section id="waitlist" class="bg-brand-road py-24 px-6 overflow-hidden">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
 
-    <div class="inline-flex items-center gap-2 bg-brand-orange/20 text-brand-orange text-xs font-bold px-4 py-2 rounded-full mb-8 uppercase tracking-widest">
-      Vagas limitadas
+    <!-- Formulário -->
+    <div data-reveal>
+      <div class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full mb-8 uppercase tracking-widest"
+        style="background: rgba(201,120,38,0.18); color: #C97826;">
+        Vagas limitadas
+      </div>
+
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">
+        Quero testar o alfa
+      </h2>
+      <p class="mb-8 leading-relaxed" style="color: rgba(255,255,255,0.55); max-width: 400px;">
+        Ajude a construir o roteiro que você gostaria de ter antes de pegar a estrada.
+        Entraremos em contato quando sua vaga estiver disponível.
+      </p>
+
+      <form id="waitlist-form" class="space-y-4">
+        <div>
+          <label for="wl-name" class="block text-sm font-medium mb-1.5" style="color: rgba(255,255,255,0.65);">Nome *</label>
+          <input id="wl-name" name="name" type="text" required
+            placeholder="Seu nome"
+            style="width:100%; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:14px 16px; color:white; font-size:15px; outline:none; transition:border-color .2s;"
+            onfocus="this.style.borderColor='#C97826'" onblur="this.style.borderColor='rgba(255,255,255,0.16)'"
+          />
+        </div>
+
+        <div>
+          <label for="wl-email" class="block text-sm font-medium mb-1.5" style="color: rgba(255,255,255,0.65);">E-mail *</label>
+          <input id="wl-email" name="email" type="email" required
+            placeholder="seu@email.com"
+            style="width:100%; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:14px 16px; color:white; font-size:15px; outline:none; transition:border-color .2s;"
+            onfocus="this.style.borderColor='#C97826'" onblur="this.style.borderColor='rgba(255,255,255,0.16)'"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="wl-whatsapp" class="block text-sm font-medium mb-1.5" style="color: rgba(255,255,255,0.65);">
+              WhatsApp <span style="color:rgba(255,255,255,0.30); font-weight:400;">(opcional)</span>
+            </label>
+            <input id="wl-whatsapp" name="whatsapp" type="tel"
+              placeholder="(11) 99999-9999"
+              style="width:100%; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:14px 16px; color:white; font-size:15px; outline:none; transition:border-color .2s;"
+              onfocus="this.style.borderColor='#C97826'" onblur="this.style.borderColor='rgba(255,255,255,0.16)'"
+            />
+          </div>
+          <div>
+            <label for="wl-city" class="block text-sm font-medium mb-1.5" style="color: rgba(255,255,255,0.65);">
+              Cidade/UF <span style="color:rgba(255,255,255,0.30); font-weight:400;">(opcional)</span>
+            </label>
+            <input id="wl-city" name="city" type="text"
+              placeholder="São Paulo, SP"
+              style="width:100%; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:14px 16px; color:white; font-size:15px; outline:none; transition:border-color .2s;"
+              onfocus="this.style.borderColor='#C97826'" onblur="this.style.borderColor='rgba(255,255,255,0.16)'"
+            />
+          </div>
+        </div>
+
+        <button type="submit" id="wl-btn"
+          class="w-full bg-brand-orange text-white font-bold py-4 rounded-xl text-lg mt-2"
+          style="transition: background .2s, opacity .2s; box-shadow: 0 8px 28px rgba(201,120,38,0.30);"
+          onmouseover="this.style.background='#b36a1f'" onmouseout="this.style.background=''">
+          Entrar na lista
+        </button>
+
+        <p id="wl-msg" class="text-center text-sm hidden"></p>
+      </form>
+
+      <p class="mt-6 text-sm" style="color: rgba(255,255,255,0.28);">
+        Já tem convite?
+        <a href="https://app.motoroute.com.br" style="color:rgba(255,255,255,0.55); text-decoration:underline; text-underline-offset:2px; transition:color .2s;"
+          onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">
+          Acesse o app
+        </a>
+      </p>
     </div>
 
-    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
-      Quero testar o alfa
-    </h2>
-    <p class="text-white/60 mb-10">
-      Preencha os dados abaixo. Entraremos em contato por e-mail quando sua vaga estiver disponível.
-    </p>
+    <!-- Imagem lateral -->
+    <div class="hidden md:block" data-reveal style="transition-delay: .15s;">
+      <div class="image-zoom rounded-2xl overflow-hidden relative"
+        style="height: 520px; box-shadow: 0 32px 80px rgba(0,0,0,0.50);">
+        <img
+          src="/images/curation/08-grupo-sem-rosto/a-golden-motorcycles.jpg"
+          alt="Motociclistas em estrada ao pôr do sol"
+          class="w-full h-full object-cover"
+          style="object-position: center 30%;"
+          loading="lazy"
+        />
+        <!-- Overlay para suavizar e escurecer bordas/placas -->
+        <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(20,20,20,0.30) 0%, transparent 40%, rgba(20,20,20,0.50) 100%);"></div>
+        <!-- Blur nas bordas laterais para crop suave -->
+        <div class="absolute inset-y-0 left-0 w-16" style="background: linear-gradient(to right, rgba(20,20,20,0.60), transparent);"></div>
+        <div class="absolute inset-y-0 right-0 w-16" style="background: linear-gradient(to left, rgba(20,20,20,0.60), transparent);"></div>
 
-    <form id="waitlist-form" class="space-y-4 text-left">
-      <div>
-        <label for="wl-name" class="block text-sm font-medium text-white/70 mb-1.5">Nome *</label>
-        <input id="wl-name" name="name" type="text" required
-          placeholder="Seu nome"
-          class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3.5 text-white placeholder:text-white/30 focus:outline-none focus:border-brand-orange transition-colors" />
-      </div>
-
-      <div>
-        <label for="wl-email" class="block text-sm font-medium text-white/70 mb-1.5">E-mail *</label>
-        <input id="wl-email" name="email" type="email" required
-          placeholder="seu@email.com"
-          class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3.5 text-white placeholder:text-white/30 focus:outline-none focus:border-brand-orange transition-colors" />
-      </div>
-
-      <div class="grid grid-cols-2 gap-4">
-        <div>
-          <label for="wl-whatsapp" class="block text-sm font-medium text-white/70 mb-1.5">
-            WhatsApp <span class="text-white/30 font-normal">(opcional)</span>
-          </label>
-          <input id="wl-whatsapp" name="whatsapp" type="tel"
-            placeholder="(11) 99999-9999"
-            class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3.5 text-white placeholder:text-white/30 focus:outline-none focus:border-brand-orange transition-colors" />
-        </div>
-        <div>
-          <label for="wl-city" class="block text-sm font-medium text-white/70 mb-1.5">
-            Cidade/UF <span class="text-white/30 font-normal">(opcional)</span>
-          </label>
-          <input id="wl-city" name="city" type="text"
-            placeholder="São Paulo, SP"
-            class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3.5 text-white placeholder:text-white/30 focus:outline-none focus:border-brand-orange transition-colors" />
+        <!-- Texto sobre a imagem -->
+        <div class="absolute bottom-0 left-0 right-0 p-8">
+          <p class="text-white font-bold text-xl leading-snug" style="text-shadow: 0 2px 12px rgba(0,0,0,0.6);">
+            "Você continua livre na estrada,<br/>mas agora viaja com mais preparo."
+          </p>
         </div>
       </div>
-
-      <button type="submit" id="wl-btn"
-        class="w-full bg-brand-orange hover:bg-brand-orange/90 disabled:opacity-50 text-white font-bold py-4 rounded-xl transition-colors text-lg mt-2">
-        Entrar na lista
-      </button>
-
-      <p id="wl-msg" class="text-center text-sm hidden"></p>
-    </form>
-
-    <p class="mt-8 text-white/30 text-sm">
-      Já tem convite?
-      <a href="https://app.motoroute.com.br" class="text-white/60 hover:text-white underline underline-offset-2 transition-colors">
-        Acesse o app
-      </a>
-    </p>
+    </div>
 
   </div>
 </section>
@@ -83,6 +125,7 @@ const supabaseKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
     e.preventDefault();
     btn.disabled = true;
     btn.textContent = "Enviando...";
+    btn.style.opacity = "0.6";
 
     const name = form.name.value.trim();
     const email = form.email.value.trim();
@@ -114,6 +157,7 @@ const supabaseKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
     } finally {
       btn.disabled = false;
       btn.textContent = "Entrar na lista";
+      btn.style.opacity = "1";
     }
   });
 </script>
