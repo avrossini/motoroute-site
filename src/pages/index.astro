@@ -1,0 +1,48 @@
+---
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Problem from "../components/Problem.astro";
+import Solution from "../components/Solution.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import AlphaFeatures from "../components/AlphaFeatures.astro";
+import Waitlist from "../components/Waitlist.astro";
+import Credibility from "../components/Credibility.astro";
+import Roadmap from "../components/Roadmap.astro";
+import FAQ from "../components/FAQ.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MotoRoute - Planejamento de viagens de moto</title>
+    <meta name="description" content="Planeje viagens de moto com rotas, paradas, clima e autonomia sob controle. O MotoRoute ajuda motociclistas a sair do improviso e seguir viagem com mais confiança." />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="MotoRoute - Planejamento de viagens de moto" />
+    <meta property="og:description" content="Planeje viagens de moto com rotas, paradas, clima e autonomia sob controle." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://motoroute.com.br" />
+    <!-- TODO: adicionar og:image quando houver asset (1200×630px) -->
+    <!-- <meta property="og:image" content="https://motoroute.com.br/og-image.jpg" /> -->
+  </head>
+  <body class="bg-white">
+    <Header />
+    <main>
+      <Hero />
+      <Problem />
+      <Solution />
+      <HowItWorks />
+      <AlphaFeatures />
+      <Credibility />
+      <Waitlist />
+      <Roadmap />
+      <FAQ />
+    </main>
+    <Footer />
+  </body>
+</html>

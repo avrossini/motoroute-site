@@ -1,0 +1,93 @@
+---
+const features = [
+  {
+    label: "Roteiro por trechos",
+    icon: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 4h2m0 0a2 2 0 1 0 4 0 2 2 0 0 0-4 0zm2 0v12M11 16h2m0 0a2 2 0 1 0 4 0 2 2 0 0 0-4 0zm2 0V4M7 10h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  },
+  {
+    label: "Paradas sugeridas",
+    icon: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 2C7.24 2 5 4.24 5 7c0 4.5 5 11 5 11s5-6.5 5-11c0-2.76-2.24-5-5-5zm0 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  },
+  {
+    label: "Alertas de clima",
+    icon: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 13a4 4 0 1 0-7.46-1H6a3 3 0 1 0 0 6h8a3 3 0 0 0 0-6h-.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6a2 2 0 0 0-2-2 4 4 0 0 0-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  },
+  {
+    label: "Perfil da moto",
+    icon: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="5" cy="14" r="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="15" cy="14" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 14H12.5M10 5l2 5H7l1-3h3l1-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  },
+  {
+    label: "Pontos de apoio",
+    icon: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="9" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7 9V7a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10 13v-2m0 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  },
+  {
+    label: "Acesso mobile para testers",
+    icon: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="2" width="8" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M10 15h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  },
+  {
+    label: "Mapa interativo",
+    icon: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 5l5-2 6 3 5-2v12l-5 2-6-3-5 2V5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 3v12M13 6v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  },
+  {
+    label: "Abre Google Maps & Waze",
+    icon: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 2L18 10L10 18M2 10h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  },
+];
+
+const coming = [
+  {
+    label: "Viagem em grupo",
+    icon: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="7" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 17c0-3 2.24-5 5-5s5 2 5 5M14 12c2 0 4 1.5 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  },
+  {
+    label: "Avaliação de trechos",
+    icon: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 2l2.09 6.41H18l-4.95 3.6 1.9 5.83L10 14.47l-4.95 3.37 1.9-5.83L2 8.41h5.91L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+  },
+  {
+    label: "Álbum da viagem",
+    icon: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="4" width="16" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="9" r="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2 14l4-3 3 2.5 3-3.5 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  },
+  {
+    label: "Histórico de manutenção",
+    icon: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 3.5a3 3 0 0 0-4.24 4.24L3 15l2 2 7.26-7.26A3 3 0 0 0 14.5 3.5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  },
+];
+---
+<section id="recursos" class="bg-neutral-bg py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="flex items-center gap-3 mb-4">
+      <span class="bg-brand-orange/10 text-brand-orange text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">
+        Alfa fechado
+      </span>
+    </div>
+
+    <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-4">
+      O que já está disponível
+    </h2>
+    <p class="text-neutral-text text-lg mb-12 max-w-2xl">
+      Os primeiros usuários do alfa terão acesso a estas funcionalidades
+      e ajudarão a moldar o produto.
+    </p>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-16">
+      {features.map((f) => (
+        <div class="bg-white border border-neutral-border rounded-xl p-4 flex items-center gap-3">
+          <span class="text-neutral-muted flex-shrink-0" set:html={f.icon} />
+          <span class="text-sm font-medium text-brand-dark leading-snug">{f.label}</span>
+        </div>
+      ))}
+    </div>
+
+    <h3 class="text-base font-semibold text-neutral-muted mb-6 uppercase tracking-wider">Em desenvolvimento</h3>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      {coming.map((f) => (
+        <div class="bg-white/60 border border-neutral-border rounded-xl p-4 flex items-center gap-3 opacity-50">
+          <span class="text-neutral-muted flex-shrink-0" set:html={f.icon} />
+          <span class="text-sm font-medium text-brand-dark leading-snug">{f.label}</span>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

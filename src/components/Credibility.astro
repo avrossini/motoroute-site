@@ -1,0 +1,29 @@
+---
+const stats = [
+  { value: "Alfa", label: "Produto testado em campo" },
+  { value: "100%", label: "Foco em motociclistas" },
+  { value: "BR", label: "Feito no Brasil" },
+];
+---
+<section class="bg-white py-20 px-6 border-y border-neutral-border">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="grid md:grid-cols-3 gap-12 text-center">
+      {stats.map((s) => (
+        <div>
+          <div class="text-4xl font-bold text-brand-orange mb-2">{s.value}</div>
+          <div class="text-neutral-text text-sm">{s.label}</div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-16 max-w-2xl mx-auto text-center">
+      <p class="text-neutral-text leading-relaxed">
+        O MotoRoute nasceu de viagens reais. Cada funcionalidade foi pensada para
+        resolver problemas que a gente mesmo enfrentava ao planejar saídas de moto —
+        da rota ao posto, do clima ao horário de chegada.
+      </p>
+    </div>
+
+  </div>
+</section>

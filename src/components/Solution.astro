@@ -1,0 +1,47 @@
+---
+const cards = [
+  {
+    icon: "⛽",
+    title: "Paradas inteligentes",
+    desc: "Sugestões de postos, restaurantes e pontos de apoio ao longo da rota.",
+  },
+  {
+    icon: "🌤",
+    title: "Clima por trecho",
+    desc: "Previsão e alertas para você revisar o roteiro antes de sair.",
+  },
+  {
+    icon: "🏍",
+    title: "Autonomia sob controle",
+    desc: "Planejamento considerando distância entre paradas e dados da sua moto.",
+  },
+  {
+    icon: "📱",
+    title: "Uso em campo",
+    desc: "No celular, veja o próximo trecho, navegue com GPS externo e acompanhe o roteiro.",
+  },
+];
+---
+<section class="bg-white py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-4">
+      Um roteiro pensado para quem viaja de moto.
+    </h2>
+    <p class="text-lg text-neutral-text mb-14 max-w-2xl">
+      O MotoRoute organiza sua viagem em trechos, sugere paradas, mostra alertas importantes
+      e leva o roteiro para o celular quando chega a hora de pegar a estrada.
+    </p>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {cards.map((c) => (
+        <div class="bg-neutral-bg rounded-2xl p-6 border border-neutral-border">
+          <div class="text-3xl mb-4">{c.icon}</div>
+          <h3 class="font-bold text-brand-dark mb-2">{c.title}</h3>
+          <p class="text-sm text-neutral-text leading-relaxed">{c.desc}</p>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

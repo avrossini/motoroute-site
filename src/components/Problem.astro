@@ -1,0 +1,32 @@
+---
+---
+<section class="bg-neutral-bg py-24 px-6">
+  <div class="max-w-3xl mx-auto">
+
+    <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-6">
+      Planejar viagem de moto ainda exige improviso demais.
+    </h2>
+
+    <p class="text-lg text-neutral-text leading-relaxed mb-10">
+      Hoje, muitos motociclistas montam roteiro com várias ferramentas separadas: mapa para rota,
+      app de clima, busca manual por postos, anotações, planilhas e conversas em grupos.
+      O resultado pode funcionar, mas dá trabalho e deixa pontos importantes soltos.
+    </p>
+
+    <ul class="space-y-4">
+      {[
+        "Distâncias entre paradas calculadas manualmente.",
+        "Clima consultado cidade por cidade.",
+        "Postos e restaurantes pesquisados fora do roteiro.",
+        "Autonomia e horário tratados no improviso.",
+        "Risco de chegar tarde, pegar chuva ou ficar sem boa parada.",
+      ].map((item) => (
+        <li class="flex items-start gap-3">
+          <span class="mt-1 w-5 h-5 rounded-full bg-brand-orange/15 text-brand-orange flex items-center justify-center flex-shrink-0 text-xs font-bold">!</span>
+          <span class="text-neutral-text">{item}</span>
+        </li>
+      ))}
+    </ul>
+
+  </div>
+</section>

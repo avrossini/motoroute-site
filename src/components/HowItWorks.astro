@@ -1,0 +1,46 @@
+---
+const steps = [
+  {
+    num: "01",
+    title: "Informe origem, destino e data",
+    desc: "Diga de onde sai, para onde vai e quando quer viajar. Pode incluir pontos intermediários.",
+  },
+  {
+    num: "02",
+    title: "O roteiro é montado automaticamente",
+    desc: "Trechos, paradas sugeridas, tempo estimado e alertas de clima são organizados para você.",
+  },
+  {
+    num: "03",
+    title: "Revise e ajuste",
+    desc: "Adicione ou remova paradas, altere horários e customize o roteiro antes de sair.",
+  },
+  {
+    num: "04",
+    title: "Siga em viagem",
+    desc: "No app, acompanhe os trechos do roteiro. Quando precisar navegar, o MotoRoute abre o Google Maps ou Waze diretamente — sem substituir seu GPS.",
+  },
+];
+---
+<section id="como-funciona" class="bg-brand-dark py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+      Como funciona?
+    </h2>
+    <p class="text-white/60 text-lg mb-16 max-w-xl">
+      Do planejamento à estrada em poucos passos.
+    </p>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {steps.map((s) => (
+        <div class="relative">
+          <div class="text-5xl font-bold text-brand-orange/20 mb-4 font-mono">{s.num}</div>
+          <h3 class="font-bold text-white text-lg mb-2">{s.title}</h3>
+          <p class="text-white/50 text-sm leading-relaxed">{s.desc}</p>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="bg-brand-dark border-t border-white/10 py-12 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+
+    <div>
+      <span class="font-bold text-lg">
+        <span class="text-white">Moto</span><span class="text-brand-orange">Route</span>
+      </span>
+      <p class="text-white/40 text-sm mt-1">Planejador de viagens para motociclistas.</p>
+    </div>
+
+    <nav class="flex items-center gap-6 text-sm text-white/40">
+      <a href="#como-funciona" class="hover:text-white/70 transition-colors">Como funciona</a>
+      <a href="#recursos" class="hover:text-white/70 transition-colors">Recursos</a>
+      <a href="#waitlist" class="hover:text-white/70 transition-colors">Participar do alfa</a>
+    </nav>
+
+    <p class="text-white/30 text-xs">
+      &copy; {year} MotoRoute. Feito no Brasil.
+    </p>
+
+  </div>
+</footer>

@@ -1,0 +1,53 @@
+---
+const faqs = [
+  {
+    q: "O que é o alfa fechado?",
+    a: "É a primeira fase do produto, disponível para um grupo pequeno de usuários selecionados. O objetivo é testar as funcionalidades e coletar feedback antes de ampliar o acesso.",
+  },
+  {
+    q: "Como faço para participar?",
+    a: "Preencha o formulário de interesse acima. Entraremos em contato por e-mail com o convite quando sua vaga estiver disponível.",
+  },
+  {
+    q: "O acesso é gratuito no alfa?",
+    a: "Sim. Durante o alfa, o acesso é totalmente gratuito. Os usuários alfa ajudam a moldar o produto e terão benefícios na versão final.",
+  },
+  {
+    q: "Como funciona o acesso mobile?",
+    a: "O MotoRoute é pensado para uso em campo, no celular. Os testers do alfa recebem instruções de acesso por e-mail, sem precisar passar por lojas de aplicativo.",
+  },
+  {
+    q: "O MotoRoute substitui o GPS?",
+    a: "Não. O MotoRoute prepara e organiza o roteiro. Quando você precisa navegar, o app abre o Google Maps ou o Waze com o destino da próxima parada — cada um faz o que faz melhor.",
+  },
+  {
+    q: "Preciso de internet na estrada?",
+    a: "No momento, algumas funcionalidades requerem conexão. O uso offline é uma das áreas que estamos explorando com base no feedback dos usuários alfa.",
+  },
+  {
+    q: "Posso sugerir funcionalidades?",
+    a: "Sim, e encorajamos isso. Os usuários do alfa têm acesso direto à equipe e participam ativamente das decisões de produto.",
+  },
+];
+---
+<section class="bg-white py-24 px-6">
+  <div class="max-w-3xl mx-auto">
+
+    <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-12">Perguntas frequentes</h2>
+
+    <div class="space-y-4">
+      {faqs.map((faq) => (
+        <details class="group border border-neutral-border rounded-xl overflow-hidden">
+          <summary class="flex items-center justify-between px-6 py-5 cursor-pointer font-medium text-brand-dark list-none hover:bg-neutral-bg transition-colors">
+            {faq.q}
+            <span class="ml-4 text-brand-orange font-bold text-xl group-open:rotate-45 transition-transform duration-200 flex-shrink-0">+</span>
+          </summary>
+          <div class="px-6 pb-5 text-neutral-text text-sm leading-relaxed border-t border-neutral-border/60 pt-4">
+            {faq.a}
+          </div>
+        </details>
+      ))}
+    </div>
+
+  </div>
+</section>

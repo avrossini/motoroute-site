@@ -1,0 +1,68 @@
+---
+const phases = [
+  {
+    label: "Agora · Alfa",
+    color: "bg-brand-orange",
+    items: [
+      "Alfa fechado com usuários selecionados",
+      "Roteiro por trechos com paradas",
+      "Alertas de clima por trecho",
+      "Perfil da moto e autonomia",
+      "Experiência mobile para testers",
+    ],
+    active: true,
+  },
+  {
+    label: "Próxima fase",
+    color: "bg-brand-dark",
+    items: [
+      "Refinamento com base no feedback do alfa",
+      "Abertura gradual para mais usuários",
+      "Avaliações e relatos de trechos",
+      "Pontos de apoio expandidos",
+      "Melhorias de uso offline",
+    ],
+    active: false,
+  },
+  {
+    label: "Horizonte",
+    color: "bg-neutral-muted",
+    items: [
+      "Viagem em grupo",
+      "Álbum de fotos por viagem",
+      "Histórico de manutenção da moto",
+      "Parcerias com postos e pousadas",
+      "Versão web ampliada",
+    ],
+    active: false,
+  },
+];
+---
+<section class="bg-neutral-bg py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-4">Roadmap</h2>
+    <p class="text-neutral-text text-lg mb-14 max-w-xl">
+      Onde estamos e o que estamos construindo. As prioridades evoluem com o feedback dos usuários.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      {phases.map((p) => (
+        <div class={`bg-white rounded-2xl p-8 border ${p.active ? 'border-brand-orange' : 'border-neutral-border'}`}>
+          <div class={`inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-6 text-white ${p.color}`}>
+            {p.label}
+          </div>
+          <ul class="space-y-3">
+            {p.items.map((item) => (
+              <li class="flex items-start gap-2 text-sm text-neutral-text">
+                <span class={`mt-[5px] w-1.5 h-1.5 rounded-full flex-shrink-0 ${p.active ? 'bg-brand-orange' : 'bg-neutral-muted/40'}`}></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
