@@ -1,43 +1,25 @@
-# Astro Starter Kit: Minimal
+# MotoRoute — Hotsite
 
-```sh
-npm create astro@latest -- --template minimal
+Landing page pública do MotoRoute durante o alfa: explica a proposta, transmite
+confiança e captura interessados (lista de espera). O formulário envia os leads
+para o painel admin via `POST /api/leads`.
+
+**Stack:** Astro · Tailwind CSS · site estático com formulário dinâmico · Vercel.
+
+## Rodar localmente
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+> Ao iniciar o servidor de dev, prefira o modo background — ver [`AGENTS.md`](AGENTS.md).
 
-## 🚀 Project Structure
+## Documentação
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- [`treinamento/01-visao-geral.md`](treinamento/01-visao-geral.md) — o que é o hotsite
+- [`treinamento/02-como-atualizar-conteudo.md`](treinamento/02-como-atualizar-conteudo.md) — editar textos/imagens sem código
+- [`treinamento/03-formulario-e-leads.md`](treinamento/03-formulario-e-leads.md) — fluxo do formulário → admin
+- [`AGENTS.md`](AGENTS.md) — guia para desenvolvimento / agentes de IA
+- Deploy: [`../docs/deploy-site.md`](../docs/deploy-site.md) · Spec: [`../docs/hotsite-alpha.md`](../docs/hotsite-alpha.md)
+- Índice geral da documentação: [`../docs/README.md`](../docs/README.md)
