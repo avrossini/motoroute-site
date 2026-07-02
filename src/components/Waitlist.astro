@@ -1,6 +1,5 @@
 ---
-const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
-const supabaseKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+const adminApiUrl = import.meta.env.PUBLIC_ADMIN_API_URL ?? "https://admin.motoroute.com.br";
 ---
 <section id="waitlist" class="bg-brand-road py-24 px-6 overflow-hidden">
   <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
@@ -110,7 +109,7 @@ const supabaseKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
   </div>
 </section>
 
-<script define:vars={{ supabaseUrl, supabaseKey }}>
+<script define:vars={{ adminApiUrl }}>
   const form = document.getElementById("waitlist-form");
   const btn = document.getElementById("wl-btn");
   const msg = document.getElementById("wl-msg");
@@ -133,14 +132,9 @@ const supabaseKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
     const city = form.city.value.trim() || null;
 
     try {
-      const res = await fetch(`${supabaseUrl}/rest/v1/waitlist`, {
+      const res = await fetch(`${adminApiUrl}/api/leads`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": supabaseKey,
-          "Authorization": `Bearer ${supabaseKey}`,
-          "Prefer": "return=minimal",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, whatsapp, city }),
       });
 
