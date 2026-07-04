@@ -1,5 +1,9 @@
 ---
 const adminApiUrl = import.meta.env.PUBLIC_ADMIN_API_URL ?? "https://admin.motoroute.com.br";
+// Site key do Cloudflare Turnstile (pública). Sem ela, o widget não renderiza
+// e o form segue funcionando (o admin só exige token quando a secret dele está
+// configurada — ver rollout no PR do admin).
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 ---
 <section id="waitlist" class="bg-brand-road py-24 px-6 overflow-hidden">
   <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
@@ -61,6 +65,10 @@ const adminApiUrl = import.meta.env.PUBLIC_ADMIN_API_URL ?? "https://admin.motor
           </div>
         </div>
 
+        {turnstileSiteKey && (
+          <div id="wl-turnstile" class="cf-turnstile mt-2" data-sitekey={turnstileSiteKey} data-theme="dark"></div>
+        )}
+
         <button type="submit" id="wl-btn"
           class="w-full bg-brand-orange text-white font-bold py-4 rounded-xl text-lg mt-2"
           style="transition: background .2s, opacity .2s; box-shadow: 0 8px 28px rgba(201,120,38,0.30);"
@@ -70,6 +78,10 @@ const adminApiUrl = import.meta.env.PUBLIC_ADMIN_API_URL ?? "https://admin.motor
 
         <p id="wl-msg" class="text-center text-sm hidden"></p>
       </form>
+
+      {turnstileSiteKey && (
+        <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+      )}
 
       <p class="mt-6 text-sm" style="color: rgba(255,255,255,0.28);">
         Já tem convite?
@@ -131,11 +143,24 @@ const adminApiUrl = import.meta.env.PUBLIC_ADMIN_API_URL ?? "https://admin.motor
     const whatsapp = form.whatsapp.value.trim() || null;
     const city = form.city.value.trim() || null;
 
+    // Token do Turnstile (só existe se o widget estiver presente na página).
+    const turnstileField = form.querySelector('[name="cf-turnstile-response"]');
+    const hasTurnstile = !!document.getElementById("wl-turnstile");
+    const turnstileToken = turnstileField ? turnstileField.value : undefined;
+
+    if (hasTurnstile && !turnstileToken) {
+      showMsg("Confirme que você não é um robô e tente novamente.", true);
+      btn.disabled = false;
+      btn.textContent = "Entrar na lista";
+      btn.style.opacity = "1";
+      return;
+    }
+
     try {
       const res = await fetch(`${adminApiUrl}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, whatsapp, city }),
+        body: JSON.stringify({ name, email, whatsapp, city, turnstileToken }),
       });
 
       if (res.status === 409) {
@@ -149,6 +174,8 @@ const adminApiUrl = import.meta.env.PUBLIC_ADMIN_API_URL ?? "https://admin.motor
     } catch {
       showMsg("Algo deu errado. Tente novamente em instantes.", true);
     } finally {
+      // Reseta o widget para o próximo envio (token é de uso único).
+      if (window.turnstile) window.turnstile.reset();
       btn.disabled = false;
       btn.textContent = "Entrar na lista";
       btn.style.opacity = "1";
